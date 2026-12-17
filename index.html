@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPS Technical &amp; Operational Bookshelf — PLTU Cirebon</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wtp-logo.svg">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef4fa;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe4ef;
+      --primary: #1b5e91;
+      --accent: #1b7a6e;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1220;
+        --surface: #111b2e;
+        --surface-soft: #17243b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: #23334f;
+        --primary: #58a6e8;
+        --accent: #4fd1c5;
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-soft: #17243b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #23334f;
+      --primary: #58a6e8;
+      --accent: #4fd1c5;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Ubuntu", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1b5e91 0%, #1b7a6e 100%);
+      color: #ffffff;
+      padding: 2.75rem 1.25rem 2.5rem;
+      box-shadow: 0 6px 24px rgba(27, 94, 145, 0.22);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1rem;
+      max-width: 720px;
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .card-head img {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-top: 0.35rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1b5e91 0%, #1b7a6e 100%);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { border-color: var(--primary); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="eyebrow">PLTU Cirebon Unit 1 (1 &times; 660 MW) &bull; Quarto Books</span>
+        <button class="theme-btn" id="theme-toggle" type="button">Ganti Tema</button>
+      </div>
+      <h1>CPS Technical &amp; Operational Bookshelf</h1>
+      <p class="hero-sub">Portal terpusat untuk handbook teknis, standar operasi, dan prosedur keselamatan PT Cirebon Power Services. Pilih buku di bawah untuk membaca versi Web Book atau mengunduh edisi PDF.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="grid" aria-label="Daftar Buku">
+        <article class="book-card">
+          <div class="card-head">
+            <img src="assets/wtp-logo.svg" alt="Logo WTP Handbook">
+            <div>
+              <div class="badge-row">
+                <span class="badge">KKS P1GB &amp; P1PU</span>
+                <span class="badge">Technical Handbook</span>
+              </div>
+              <h2 class="card-title">WTP Technical &amp; Operational Handbook</h2>
+            </div>
+          </div>
+          <p class="card-desc">Sintesis <em>General Knowledge</em> (EPRI 1019635), <em>Technical Design Basis</em> CPS (TDS Rev.1B &amp; O&amp;M Manual WTP / Hypochlorination), pengoperasian DMF/PSF/SWRO/BWRO/MBP, serta studi kasus lapangan.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://tigisnawaytes.github.io/wtp-handbook/">Baca Web Book</a>
+            <a class="btn btn-secondary" href="https://tigisnawaytes.github.io/wtp-handbook/WTP-Technical---Operational-Handbook.pdf" target="_blank" rel="noopener">Unduh PDF</a>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <div class="card-head">
+            <img src="assets/ptw-logo.svg" alt="Logo PTW Rules">
+            <div>
+              <div class="badge-row">
+                <span class="badge">CPS-OPR-MP-SOP-603</span>
+                <span class="badge">Rev. 01 (ID)</span>
+              </div>
+              <h2 class="card-title">Permit To Work Rules (PTW Rules)</h2>
+            </div>
+          </div>
+          <p class="card-desc">Terjemahan lengkap Bahasa Indonesia pasal demi pasal dari SOP PTW CPS dengan penandaan 3 tingkatan kewajiban <code>shall</code>, <em>Cheat Sheet</em> peran 7 <em>Safety Persons</em>, pohon keputusan <code>SAP</code>, dan panduan 7 formulir lampiran.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://tigisnawaytes.github.io/ptw-rules/">Baca Web Book</a>
+            <a class="btn btn-secondary" href="https://tigisnawaytes.github.io/ptw-rules/CPS-OPR-MP-SOP-603_PTW_Rules_Rev01_ID.pdf" target="_blank" rel="noopener">Unduh PDF</a>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Disusun dengan Quarto Books &bull; Tambah buku baru dengan menyertakan kartu pada <code>portal/index.html</code> di repositori <code>TigisNawaytes/books</code>.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("theme-toggle");
+      const root = document.documentElement;
+      const saved = localStorage.getItem("cps-books-theme");
+      if (saved) root.setAttribute("data-theme", saved);
+      btn.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const next = current ? (current === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("cps-books-theme", next);
+      });
+    })();
+  </script>
+</body>
+</html>
